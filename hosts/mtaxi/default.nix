@@ -1,6 +1,5 @@
 {
   self,
-  config,
   pkgs,
   ...
 }:
@@ -19,8 +18,6 @@
   };
 
   system.stateVersion = "25.11";
-  time.timeZone = "Asia/Taipei";
-  time.hardwareClockInLocalTime = true;
 
   environment.systemPackages = with pkgs; [
   ];
@@ -40,12 +37,6 @@
     };
   };
 
-  myUsers.youmin = {
-    enable = true;
-    hashedPasswordFile = config.age.secrets."mtaxi-youmin-password".path;
-  };
-
-  age.secrets = {
-    "mtaxi-youmin-password".file = "${self}/secrets/mtaxi-youmin-password.age";
-  };
+  # No login password on WSL: wsl.defaultUser logs in directly and sudo needs no password.
+  myUsers.youmin.enable = true;
 }

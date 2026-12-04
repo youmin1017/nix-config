@@ -52,7 +52,7 @@
         enableZshIntegration = true;
         shellWrapperName = "y";
         settings = {
-          manager = {
+          mgr = {
             show_hidden = true;
             sort_dir_first = true;
           };
@@ -80,7 +80,7 @@
       };
       fzf = {
         enable = true;
-        defaultCommand = "fd --hiden --strip-cwd-prefix";
+        defaultCommand = "fd --hidden --strip-cwd-prefix";
         defaultOptions = [
           "--color=dark"
           "--height 100%"

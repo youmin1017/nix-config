@@ -18,25 +18,23 @@
     wsl.enable = true;
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-    environment.systemPackages = with pkgs; [
-      gcc
-      glib
-      wget
-    ];
+    # No profiles.swap here: WSL already provides swap and memory limits via %UserProfile%\.wslconfig.
+    myNixOS.common.enable = true;
 
-    security = {
-      sudo-rs = {
-        enable = true;
-        wheelNeedsPassword = false;
+    # WSL generates wsl-mnt-guard.service with FHS paths (/bin/true, /bin/mount) that don't exist on NixOS.
+    # Keep the unit (its ExecStop stops shutdown unmounts from reaching other distros) and point it at store paths.
+    systemd.services.wsl-mnt-guard = {
+      overrideStrategy = "asDropin";
+      serviceConfig = {
+        ExecStart = [
+          ""
+          "${pkgs.coreutils}/bin/true"
+        ];
+        ExecStop = [
+          ""
+          "-${pkgs.util-linux}/bin/mount --make-rslave /mnt/wsl"
+        ];
       };
-    };
-
-    myNixOS = {
-      profiles = {
-        swap.enable = true;
-      };
-
-      services.openssh.enable = true;
     };
   };
 }

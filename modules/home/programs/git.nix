@@ -5,7 +5,7 @@
 }:
 {
   options.myHome.programs.git = {
-    enable = lib.mkEnableOption "ghostty terminal emulator";
+    enable = lib.mkEnableOption "git configuration";
     user = {
       name = lib.mkOption {
         description = "Username for Git commits";

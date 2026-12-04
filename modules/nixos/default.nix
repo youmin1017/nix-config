@@ -2,6 +2,7 @@
 {
   imports = [
     ./base.nix
+    ./common.nix
     ./desktop
     ./profiles
     ./services
@@ -11,7 +12,7 @@
 
   options.myNixOS.FLAKE = lib.mkOption {
     type = lib.types.str;
-    default = "github:alyraffauf/nixcfg";
-    description = "Default flake URL for this NixOS configuration.";
+    default = "/home/youmin/.config/nix";
+    description = "Flake path/URL used by nh and $FLAKE for this NixOS configuration.";
   };
 }

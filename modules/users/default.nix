@@ -10,7 +10,7 @@
     ./options.nix
   ];
 
-  config = lib.mkIf (config.myUsers.root.enable or config.myUsers.youmin.enable) {
+  config = lib.mkIf (config.myUsers.root.enable || config.myUsers.youmin.enable) {
     programs.zsh.enable = true;
 
     users = {

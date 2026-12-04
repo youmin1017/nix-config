@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  self,
   ...
 }:
 {
@@ -12,9 +13,14 @@
       isNormalUser = true;
 
       openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPmm9xWkhK9Oxt+z24eHTeWQGqhvc6O757RMUMjC8VNv youmin@nixos-lab"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINpjPAzjBx02LUyLps546KtLHBHVmH3JtRZLeDx+4Rjo youmin@ziling-pc"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJn6g+zaZlDrqqX+Equz6BuUfKmrXMm0ypju1UAPU1js mtaxi@C96812-PC" # Windows host of mtaxi
       ];
       uid = 1000;
     };
+
+    home-manager.users.youmin.imports = [
+      self.homeModules.youmin
+    ];
   };
 }

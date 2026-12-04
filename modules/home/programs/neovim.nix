@@ -21,7 +21,7 @@
         ;
     in
     {
-      enable = lib.mkEnableOption "neovim screenshot tool";
+      enable = lib.mkEnableOption "neovim with LazyVim";
 
       lazyvim = lib.mkOption {
         type = lib.types.submodule {

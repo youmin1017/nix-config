@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   options.myUsers =
     let
@@ -15,11 +15,17 @@
     {
       defaultGroups = lib.mkOption {
         description = "Default groups for desktop users.";
+        type = lib.types.listOf lib.types.str;
+        defaultText = lib.literalExpression ''
+          [ "wheel" ]
+          ++ lib.optional config.networking.networkmanager.enable "networkmanager"
+          ++ lib.optional config.virtualisation.docker.enable "docker"
+        '';
         default = [
-          "networkmanager"
           "wheel"
-          "docker"
-        ];
+        ]
+        ++ lib.optional config.networking.networkmanager.enable "networkmanager"
+        ++ lib.optional config.virtualisation.docker.enable "docker";
       };
 
       root.enable = lib.mkEnableOption "root user configuration." // {

@@ -26,8 +26,7 @@
   };
 
   system.stateVersion = "25.11";
-  time.timeZone = "Asia/Taipei";
-  time.hardwareClockInLocalTime = true;
+  time.hardwareClockInLocalTime = true; # dual boot with Windows
 
   hardware = {
     # enable the firmware for redistributable devices, such as Wi-Fi and Bluetooth adapters

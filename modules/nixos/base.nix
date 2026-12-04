@@ -2,30 +2,14 @@
   config,
   lib,
   pkgs,
-  self,
   ...
 }:
 {
   options.myNixOS.base = {
-    enable = lib.mkEnableOption "base system configuration";
+    enable = lib.mkEnableOption "base configuration for bare-metal hosts";
   };
 
   config = lib.mkIf config.myNixOS.base.enable {
-    environment = {
-      etc."nixos".source = self;
-
-      systemPackages = with pkgs; [
-        gcc
-        glib
-        wget
-      ];
-
-      variables = {
-        inherit (config.myNixOS) FLAKE;
-        NH_FLAKE = config.myNixOS.FLAKE;
-      };
-    };
-
     fonts.packages = with pkgs; [
       corefonts
       material-design-icons
@@ -43,27 +27,11 @@
 
     programs = {
       dconf.enable = true; # Needed for home-manager
-
-      direnv = {
-        enable = true;
-        nix-direnv.enable = true;
-        silent = true;
-      };
-
-      git.enable = true;
-      nh.enable = true;
     };
 
     networking.networkmanager.enable = true;
 
-    security = {
-      polkit.enable = true;
-
-      sudo-rs = {
-        enable = true;
-        wheelNeedsPassword = false;
-      };
-    };
+    security.polkit.enable = true;
 
     services = {
       fwupd.enable = true;
@@ -77,17 +45,13 @@
       usbmuxd.enable = true;
     };
 
-    system.configurationRevision = self.rev or self.dirtyRev or null;
-
     myNixOS = {
+      common.enable = true;
+
       profiles = {
         bluetooth.enable = true;
         swap.enable = true;
       };
-
-      programs = { };
-
-      services.openssh.enable = true;
     };
   };
 }

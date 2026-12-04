@@ -19,7 +19,7 @@ darwin-init:
 
 [group('nixos')]
 nixos:
-    git add .
+    git add --intent-to-add .
     sudo --preserve-env=IMPURITY_PATH nixos-rebuild switch --flake .#{{ hostname }} --impure
 
 [group('nixos')]
