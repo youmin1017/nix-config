@@ -8,10 +8,7 @@
         sdk_6_0
       ];
 
-    profiles = {
-      dev.enable = true;
-      fcitx5.enable = true;
-    };
+    profiles.dev.enable = true;
 
     programs = {
       git = {
