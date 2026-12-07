@@ -13,6 +13,7 @@
       age # A simple, modern and secure encryption tool
       axel # A light download accelerator
       btop # A customizable resource monitor (CPU, memory, disks, network)
+      glab # GitLab CLI
       inkscape # A professional vector graphics editor and utility
       jq # A lightweight and flexible command-line JSON processor
       just # A handy way to save and run project-specific commands
@@ -64,6 +65,18 @@
       skim = {
         enable = true;
         enableZshIntegration = true;
+      };
+
+      # GitHub CLI
+      gh.enable = true;
+
+      # polyglot dev tool version manager (mise.toml / .tool-versions)
+      mise = {
+        enable = true;
+        enableZshIntegration = true;
+        globalConfig = {
+          settings.all_compile = false;
+        };
       };
 
       bat = {
