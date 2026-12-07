@@ -7,8 +7,11 @@ My personal NixOS flake configuration.
 ```
 .
 ├── flake.nix           # Flake inputs and outputs
+├── AGENTS.md           # Guide for coding agents working on this repo
+├── docs/               # Notes for specific pieces (e.g. herdr-core)
 ├── hosts/
-│   └── ziling-pc/      # Host-specific configuration
+│   ├── mtaxi/          # NixOS-WSL host
+│   └── ziling-pc/      # Desktop host
 ├── modules/
 │   ├── flake/          # Flake-level module wiring
 │   ├── hardware/       # Hardware modules (AMD CPU, NVIDIA GPU)
@@ -21,6 +24,7 @@ My personal NixOS flake configuration.
 │   │   └── services/   # System services (kanata, tailscale, ly, …)
 │   ├── locale/         # Locale configuration (zh-TW)
 │   └── users/          # User account definitions
+├── pkgs/               # Local packages not in nixpkgs (herdr-core)
 └── secrets/            # Age-encrypted secrets (ragenix)
 ```
 
