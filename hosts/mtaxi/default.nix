@@ -31,7 +31,10 @@
   ];
 
   myNixOS = {
-    wsl.enable = true;
+    wsl = {
+      enable = true;
+      kiri.enable = true;
+    };
     programs = {
       nix.enable = true;
     };
