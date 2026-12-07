@@ -11,9 +11,9 @@
     profiles.dev.enable = true;
 
     programs = {
-      git = {
-        user.name = "youmin1017";
-        user.email = "youmin.wu@mobile.com.tw";
+      git.directoryUsers."/home/youmin/tmc" = {
+        name = "youmin1017";
+        email = "youmin.wu@mobile.com.tw";
       };
       tmux.terminal = "xterm-256color";
     };

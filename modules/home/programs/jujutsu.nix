@@ -18,6 +18,13 @@ in
           email = config.myHome.programs.git.user.email;
         };
 
+        "--scope" = lib.mkIf (config.myHome.programs.git.directoryUsers != { }) (
+          lib.mapAttrsToList (dir: user: {
+            "--when".repositories = [ dir ];
+            user = { inherit (user) name email; };
+          }) config.myHome.programs.git.directoryUsers
+        );
+
         aliases = {
           tug = [
             "bookmark"

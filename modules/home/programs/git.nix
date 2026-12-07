@@ -18,6 +18,24 @@
         default = null;
       };
     };
+    directoryUsers = lib.mkOption {
+      description = "Per-directory Git identity overrides, keyed by directory path";
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            name = lib.mkOption { type = lib.types.str; };
+            email = lib.mkOption { type = lib.types.str; };
+          };
+        }
+      );
+      default = { };
+      example = {
+        "/home/youmin/work" = {
+          name = "me";
+          email = "me@work.com";
+        };
+      };
+    };
   };
 
   config = lib.mkIf config.myHome.programs.git.enable {
@@ -50,6 +68,10 @@
             foreach = "submodule foreach";
           };
         };
+        includes = lib.mapAttrsToList (dir: user: {
+          condition = "gitdir:${lib.removeSuffix "/" dir}/";
+          contents.user = { inherit (user) name email; };
+        }) config.myHome.programs.git.directoryUsers;
         ignores = [
           ".DS_Store"
           "Thumbs.db"
