@@ -24,6 +24,7 @@ in
       };
 
       programs = {
+        herdr-core.enable = mkDefault true;
         impurity.enable = mkDefault true;
         jujutsu.enable = mkDefault true;
         neovim.enable = mkDefault true;

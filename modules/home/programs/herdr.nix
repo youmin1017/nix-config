@@ -7,7 +7,7 @@
   ...
 }:
 {
-  options.myHome.programs.herdr.enable = lib.mkEnableOption "tmux";
+  options.myHome.programs.herdr.enable = lib.mkEnableOption "herdr";
 
   config = lib.mkIf config.myHome.programs.herdr.enable {
     home.packages = with pkgs; [

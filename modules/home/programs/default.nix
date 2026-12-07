@@ -3,6 +3,7 @@
     ./ghostty.nix
     ./git.nix
     ./herdr.nix
+    ./herdr-core.nix
     ./hyprshot.nix
     ./ideavim.nix
     ./impurity.nix
