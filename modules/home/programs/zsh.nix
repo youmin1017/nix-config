@@ -63,7 +63,7 @@
         rm = "trash";
         ii = "open -a Finder.app";
       })
-      (lib.mkIf pkgs.stdenv.isLinux {
+      (lib.mkIf (pkgs.stdenv.isLinux && config.programs.zed-editor.enable) {
         zed = "zeditor";
       })
     ];
