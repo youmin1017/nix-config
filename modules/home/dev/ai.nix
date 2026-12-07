@@ -1,9 +1,7 @@
 {
-  self,
   config,
   lib,
   pkgs,
-  impurity,
   ...
 }:
 {
@@ -18,9 +16,6 @@
       # gemini-cli
       github-copilot-cli
     ];
-
-    # Link only settings.json: the rest of ~/.claude is runtime state.
-    home.file.".claude/settings.json".source = impurity.link "${self}/dotfiles/claude/settings.json";
 
     # Dependencies
     myHome = {
