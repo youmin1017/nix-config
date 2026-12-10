@@ -25,6 +25,7 @@
   myNixOS = {
     wsl = {
       enable = true;
+      cjkFonts.enable = true;
       kiri.enable = true;
     };
     programs = {

@@ -8,6 +8,7 @@
 {
   options.myNixOS.wsl = {
     enable = lib.mkEnableOption "nixos-wsl configuration";
+    cjkFonts.enable = lib.mkEnableOption "CJK fonts for GUI apps shown through WSLg (e.g. Playwright's Chromium)";
     kiri = {
       enable = lib.mkEnableOption "Docker CLI talking to the Kiri engine on the Windows host";
       distro = lib.mkOption {
@@ -47,6 +48,13 @@
           };
         };
       }
+      (lib.mkIf config.myNixOS.wsl.cjkFonts.enable {
+        # Same CJK fonts as bare-metal hosts (modules/nixos/base.nix); without them Chinese renders as boxes.
+        fonts.packages = with pkgs; [
+          noto-fonts-cjk-sans
+          noto-fonts-cjk-serif
+        ];
+      })
       (lib.mkIf config.myNixOS.wsl.kiri.enable {
         # Kiri (Settings -> Resources -> WSL integration) serves a per-distro socket under /mnt/wsl/kiri.
         # Point the CLI there directly instead of relying on its /var/run/docker.sock link.
