@@ -1,12 +1,9 @@
-{ pkgs, ... }:
 {
   home-manager.users.youmin.myHome = {
-    dev.dotnet.sdk =
-      with pkgs.dotnetCorePackages;
-      combinePackages [
-        sdk_10_0
-        sdk_6_0
-      ];
+    dev.dotnet.versions = [
+      "10"
+      # "6"
+    ];
 
     profiles.dev.enable = true;
 

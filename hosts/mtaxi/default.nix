@@ -11,10 +11,6 @@
 
   networking = {
     hostName = "mtaxi";
-    # nameservers = [
-    #   "1.1.1.1"
-    #   "8.8.8.8"
-    # ];
   };
 
   system.stateVersion = "25.11";
@@ -25,10 +21,6 @@
   wsl = {
     defaultUser = "youmin";
   };
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "dotnet-sdk-6.0.428"
-  ];
 
   myNixOS = {
     wsl = {

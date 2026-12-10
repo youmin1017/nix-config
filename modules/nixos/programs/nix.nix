@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  options,
+  pkgs,
   ...
 }:
 {
@@ -55,7 +57,16 @@
       };
     };
 
-    programs.nix-ld.enable = true;
+    programs.nix-ld = {
+      enable = true;
+      # keep the nixpkgs defaults; add what prebuilt .NET (e.g. from mise) needs
+      libraries =
+        options.programs.nix-ld.libraries.default
+        ++ (with pkgs; [
+          icu
+          krb5
+        ]);
+    };
     # services.envfs.enable = true;
   };
 }
