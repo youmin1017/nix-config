@@ -15,6 +15,11 @@
       opencode
       # gemini-cli
       github-copilot-cli
+
+      # MCP servers
+      # nixpkgs wraps it with its own Playwright browsers, so it runs on NixOS
+      # (the npm package looks for /opt/google/chrome/chrome)
+      playwright-mcp
     ];
 
     # Dependencies
