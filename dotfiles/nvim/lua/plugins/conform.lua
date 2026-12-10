@@ -40,11 +40,14 @@ return {
 
         "json",
         "jsonc",
+        "json5",
         "yaml",
         "toml",
 
         "html",
         "css",
+
+        "vue",
 
         "graphql",
       }
