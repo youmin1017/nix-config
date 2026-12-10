@@ -76,6 +76,8 @@
           ".DS_Store"
           "Thumbs.db"
           ".idea"
+          # Playwright MCP (user scope) writes snapshots and screenshots into the current project
+          ".playwright-mcp/"
         ];
       };
 
