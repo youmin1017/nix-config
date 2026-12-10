@@ -76,6 +76,9 @@
         enableZshIntegration = true;
         globalConfig = {
           settings.all_compile = false;
+          tools = {
+            dekit = "latest"; # Process manager for dev and prod (aqua:pvolok/dekit)
+          };
         };
       };
 
