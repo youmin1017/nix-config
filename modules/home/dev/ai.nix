@@ -13,7 +13,7 @@
       claude-code
       # codex
       opencode
-      # gemini-cli
+      antigravity-cli
       github-copilot-cli
 
       # MCP servers
