@@ -57,8 +57,8 @@ return {
       end
 
       opts.formatters_by_ft = vim.tbl_deep_extend("force", opts.formatters_by_ft, {
-        ["markdown"] = { "oxfmt", "markdownlint-cli2", "markdown-toc" },
-        ["markdown.mdx"] = { "oxfmt", "markdownlint-cli2", "markdown-toc" },
+        ["markdown"] = { "oxfmt", "markdown-toc" },
+        ["markdown.mdx"] = { "oxfmt", "markdown-toc" },
         ["kdl"] = { "kdlfmt" },
       })
     end,

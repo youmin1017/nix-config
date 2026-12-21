@@ -4,4 +4,5 @@ return {
   { import = "plugins.lang.go" },
   { import = "plugins.lang.typescript" },
   { import = "plugins.lang.just" },
+  { import = "plugins.lang.markdown" },
 }
