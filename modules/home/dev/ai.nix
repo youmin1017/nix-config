@@ -22,6 +22,14 @@
       playwright-mcp
     ];
 
+    # Playwright test runners (pnpm exec playwright test) use nixpkgs' browsers;
+    # the ones Playwright downloads do not run on NixOS. A project's
+    # @playwright/test must be `nix eval --raw nixpkgs#playwright-driver.version`.
+    home.sessionVariables = {
+      PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+    };
+
     # Dependencies
     myHome = {
       programs.neovim.lazyvim.extras = [
