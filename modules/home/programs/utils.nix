@@ -31,6 +31,7 @@
       termscp # A terminal file explorer with support for SCP, SFTP, FTP, and S3
       unar # A program to extract, list, and view contents of various archive formats
       unzip # A utility for unpacking .zip archives
+      witr # Explains why a process is running
       yq-go # A portable command-line YAML processor
 
       # misc
