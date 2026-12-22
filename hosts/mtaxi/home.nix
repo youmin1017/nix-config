@@ -9,7 +9,7 @@
 
     programs = {
       git.directoryUsers."/home/youmin/tmc" = {
-        name = "youmin1017";
+        name = "youmin";
         email = "youmin.wu@mobile.com.tw";
       };
       tmux.terminal = "xterm-256color";
