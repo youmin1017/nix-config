@@ -18,6 +18,9 @@
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # AI coding agents (claude-code, opencode, ...); no nixpkgs follows so
+    # cache.numtide.com hits
+    llm-agents.url = "github:numtide/llm-agents.nix";
     # neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     # Quick Shell Config
     noctalia = {

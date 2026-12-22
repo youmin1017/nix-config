@@ -2,24 +2,29 @@
   config,
   lib,
   pkgs,
+  self,
   ...
 }:
+let
+  # numtide/llm-agents.nix: updated several times a day, unlike nixpkgs
+  llm-agents = self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   options.myHome.dev.ai.enable = lib.mkEnableOption "Enable AI development tools.";
 
   config = lib.mkIf config.myHome.dev.ai.enable {
-    home.packages = with pkgs; [
+    home.packages = [
       # CLI Tools
-      claude-code
-      # codex
-      opencode
-      antigravity-cli
-      github-copilot-cli
+      llm-agents.claude-code
+      # llm-agents.codex
+      llm-agents.opencode
+      llm-agents.antigravity-cli
+      llm-agents.copilot-cli
 
       # MCP servers
       # nixpkgs wraps it with its own Playwright browsers, so it runs on NixOS
       # (the npm package looks for /opt/google/chrome/chrome)
-      playwright-mcp
+      pkgs.playwright-mcp
     ];
 
     # Playwright test runners (pnpm exec playwright test) use nixpkgs' browsers;
