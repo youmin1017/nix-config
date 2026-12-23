@@ -79,6 +79,7 @@
           settings.all_compile = false;
           tools = {
             dekit = "latest"; # Process manager for dev and prod (aqua:pvolok/dekit)
+            "npm:portless" = "0.19.0"; # Named .localhost URLs for dev servers (the projects' `mise run pdev`)
           };
         };
       };
